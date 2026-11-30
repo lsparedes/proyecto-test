@@ -220,13 +220,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function stopRecording() {
         if (mediaRecorder) {
+            const itemNumber = currentImageIndex + 1;
             mediaRecorder.stop();
             mediaRecorder.onstop = () => {
                 const blob = new Blob(chunks, { type: 'video/mp4' });
                 chunks = [];
 
                 // Nomenclatura del documento: un video por ítem E1..E20 en la raíz del ZIP
-                zip.file(`E${currentImageIndex + 1}.mp4`, blob);
+                zip.file(`E${itemNumber}.mp4`, blob);
 
                 const stream = videoPreviewTest.srcObject;
                 const tracks = stream.getTracks();
